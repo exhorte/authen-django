@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Protected Page</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{% static 'styles/styles.css' %}"
+    />
+  </head>
+  <body class="page-dashboard">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <h1>Protected section</h1>
+        <p>Secure content only for authenticated users.</p>
+      </div>
+      <nav class="header-actions">
+        <a class="button button--secondary" href="{% url 'home' %}">Home</a>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section class="panel">
+        <h2>Access granted</h2>
+        <p>This protected page confirms your session is valid.</p>
+        <p class="panel__note">Hello, <strong>{{ user.username }}</strong>!</p>
+      </section>
+    </main>
+  </body>
+</html>

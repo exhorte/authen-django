@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{% static 'styles/styles.css' %}"
+    />
+  </head>
+  <body class="page-dashboard">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <h1>Welcome back</h1>
+        <p>Quick access to your protected content.</p>
+      </div>
+      <form action="{% url 'logout' %}" method="post" class="header-actions">
+        {% csrf_token %}
+        <button class="button button--secondary" type="submit">Logout</button>
+      </form>
+    </header>
+
+    <main class="page-content">
+      <section class="panel">
+        <h2>Hello, {{ user.username }}!</h2>
+        <p>Welcome to your dashboard. Use the links below to navigate.</p>
+        <div class="panel-actions">
+          <a class="button button--primary" href="{% url 'protected' %}"
+            >Protected Page</a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

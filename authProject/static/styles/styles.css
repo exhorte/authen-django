@@ -1,0 +1,261 @@
+:root {
+  color-scheme: dark;
+  color: #1f2937;
+  background: #f4f6fb;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body.page-auth,
+body.page-dashboard {
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(59, 130, 246, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(16, 185, 129, 0.16),
+      transparent 24%
+    ),
+    #eef2f7;
+  color: #111827;
+}
+
+body.page-auth {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+body.page-dashboard {
+  padding: 1.5rem;
+}
+
+.auth-card,
+.panel {
+  width: min(100%, 460px);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.08);
+}
+
+.auth-card {
+  padding: 2rem;
+}
+
+.auth-card--small {
+  max-width: 420px;
+}
+
+.auth-card__header {
+  margin-bottom: 1.75rem;
+}
+
+.auth-card__header h1,
+.page-header__brand h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.85rem, 2vw, 2.4rem);
+  letter-spacing: -0.03em;
+}
+
+.auth-card__header p,
+.page-header__brand p {
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.form-input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.button--primary {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 18px 35px rgba(37, 99, 235, 0.18);
+}
+
+.button--primary:hover {
+  transform: translateY(-1px);
+  background: #1d4ed8;
+}
+
+.button--secondary {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.button--secondary:hover {
+  background: #eff6ff;
+}
+
+.button--danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.button--danger:hover {
+  background: #b91c1c;
+}
+
+button[type="submit"] {
+  width: 100%;
+}
+
+.link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.auth-card__footer,
+.panel__note {
+  margin-top: 1.5rem;
+  color: #64748b;
+}
+
+.alert {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  margin-bottom: 1.25rem;
+}
+
+.alert--error {
+  background: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #fecaca;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto 2rem;
+}
+
+.page-header__brand {
+  max-width: 640px;
+}
+
+.page-content {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.panel {
+  padding: 2rem;
+}
+
+.panel-actions {
+  margin-top: 1.75rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .auth-card,
+  .panel {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+}
